@@ -4,6 +4,11 @@ import {
   modelOrder,
   type QualitativeCase,
 } from "./qualitative-data";
+import {
+  editingShowcaseCases,
+  generationShowcaseCases,
+  type ShowcaseCase,
+} from "./showcase-data";
 
 function MediaCard({ src, label, eager = false }: { src: string; label: string; eager?: boolean }) {
   return (
@@ -16,7 +21,9 @@ function MediaCard({ src, label, eager = false }: { src: string; label: string; 
   );
 }
 
-function ExampleFlow({ item, eager = false }: { item: QualitativeCase; eager?: boolean }) {
+function ExampleFlow({ item, eager = false }: { item: QualitativeCase | ShowcaseCase; eager?: boolean }) {
+  const result = "result" in item ? item.result : item.models.dreamomni3;
+
   return (
     <article className="example-card">
       <div className="example-meta">
@@ -36,7 +43,7 @@ function ExampleFlow({ item, eager = false }: { item: QualitativeCase; eager?: b
         </div>
         <figure className="target-panel">
           <div className="image-stage">
-            <img src={item.models.dreamomni3} alt={`DreamOmni3 result for ${item.instruction}`} loading={eager ? "eager" : "lazy"} />
+            <img src={result} alt={`DreamOmni3 result for ${item.instruction}`} loading={eager ? "eager" : "lazy"} />
           </div>
           <figcaption>Result</figcaption>
           <p className="target-instruction">{item.instruction}</p>
@@ -77,25 +84,25 @@ const editingGroups = [
     id: "edit-instruction",
     navLabel: "Instruction-based Editing",
     title: "Scribble and Instruction-based Editing",
-    cases: editingCases.filter((item) => item.task === "Scribble and instruction-based editing"),
+    cases: [...editingShowcaseCases, ...editingCases].filter((item) => item.task === "Scribble and instruction-based editing"),
   },
   {
     id: "edit-multimodal",
     navLabel: "Multimodal Editing",
     title: "Scribble and Multimodal Instruction-based Editing",
-    cases: editingCases.filter((item) => item.task === "Scribble and multimodal instruction-based editing"),
+    cases: [...editingShowcaseCases, ...editingCases].filter((item) => item.task === "Scribble and multimodal instruction-based editing"),
   },
   {
     id: "edit-doodle",
     navLabel: "Doodle Editing",
     title: "Doodle Editing",
-    cases: editingCases.filter((item) => item.task === "Doodle editing"),
+    cases: [...editingShowcaseCases, ...editingCases].filter((item) => item.task === "Doodle editing"),
   },
   {
     id: "edit-fusion",
     navLabel: "Image Fusion",
     title: "Image Fusion",
-    cases: editingCases.filter((item) => item.task === "Image fusion"),
+    cases: [...editingShowcaseCases, ...editingCases].filter((item) => item.task === "Image fusion"),
   },
 ];
 
@@ -104,19 +111,19 @@ const generationGroups = [
     id: "gen-instruction",
     navLabel: "Instruction-based Generation",
     title: "Scribble and Instruction-based Generation",
-    cases: generationCases.filter((item) => item.task === "Scribble and instruction-based generation"),
+    cases: [...generationShowcaseCases, ...generationCases].filter((item) => item.task === "Scribble and instruction-based generation"),
   },
   {
     id: "gen-multimodal",
     navLabel: "Multimodal Generation",
     title: "Scribble and Multimodal Instruction-based Generation",
-    cases: generationCases.filter((item) => item.task === "Scribble and multimodal instruction-based generation"),
+    cases: [...generationShowcaseCases, ...generationCases].filter((item) => item.task === "Scribble and multimodal instruction-based generation"),
   },
   {
     id: "gen-doodle",
     navLabel: "Doodle Generation",
     title: "Doodle Generation",
-    cases: generationCases.filter((item) => item.task === "Doodle generation"),
+    cases: [...generationShowcaseCases, ...generationCases].filter((item) => item.task === "Doodle generation"),
   },
 ];
 
@@ -129,7 +136,7 @@ function ResultGroup({
   id: string;
   index: number;
   title: string;
-  items: QualitativeCase[];
+  items: Array<QualitativeCase | ShowcaseCase>;
 }) {
   return (
     <section className="task-group" id={id} aria-labelledby={`${id}-title`}>
@@ -203,7 +210,7 @@ export default function Home() {
           <div className="section-title">
             <p>Scribble-based Editing</p>
             <h2 id="editing-title">Editing Results</h2>
-            <span>Four editing tasks · 1–2 images + instruction → result</span>
+            <span>Four editing tasks · 42 examples · 1–2 images + instruction → result</span>
           </div>
           <div className="task-groups">
             {editingGroups.map((group, index) => (
@@ -216,7 +223,7 @@ export default function Home() {
           <div className="section-title">
             <p>Scribble-based Generation</p>
             <h2 id="generation-title">Generation Results</h2>
-            <span>Three generation tasks · 1–4 images + instruction → result</span>
+            <span>Three generation tasks · 16 examples · 1–4 images + instruction → result</span>
           </div>
           <div className="task-groups">
             {generationGroups.map((group, index) => (

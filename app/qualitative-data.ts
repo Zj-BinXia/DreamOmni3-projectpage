@@ -10,11 +10,14 @@ export const modelOrder = [
 
 type ModelKey = (typeof modelOrder)[number][0];
 
-export type QualitativeCase = {
+export type ResultCase = {
   id: string;
   task: string;
   instruction: string;
   inputs: string[];
+};
+
+export type QualitativeCase = ResultCase & {
   models: Record<ModelKey, string>;
 };
 

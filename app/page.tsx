@@ -152,8 +152,6 @@ function ResultGroup({
 }
 
 export default function Home() {
-  const heroCase = editingCases[4];
-
   return (
     <main id="top">
       <a className="skip-link" href="#paper-info">Skip to project information</a>
@@ -199,10 +197,6 @@ export default function Home() {
             <a href="/DreamOmni3_TPAMI.pdf">Paper</a>
             <a href="#editing">Results</a>
             <a href="#comparisons">Comparisons</a>
-          </div>
-
-          <div className="hero-demo">
-            <ExampleFlow item={heroCase} eager />
           </div>
         </section>
 

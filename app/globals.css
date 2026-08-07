@@ -194,7 +194,7 @@ a {
   flex-wrap: wrap;
   gap: 10px;
   justify-content: center;
-  margin: 28px 0 60px;
+  margin: 28px 0 0;
 }
 
 .resource-links a {
@@ -210,10 +210,6 @@ a {
 .resource-links a:hover,
 .resource-links a:focus-visible {
   background: var(--purple-dark);
-}
-
-.hero-demo {
-  text-align: left;
 }
 
 .section-title {
@@ -775,10 +771,6 @@ footer a {
 @media (max-width: 460px) {
   .nav-comparisons {
     display: none;
-  }
-
-  .resource-links {
-    margin-bottom: 42px;
   }
 
   .condition-grid,

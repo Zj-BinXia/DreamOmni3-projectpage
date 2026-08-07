@@ -306,12 +306,13 @@ export default function Home() {
 
         <section className="citation" id="citation" aria-labelledby="citation-title">
           <h2 id="citation-title">Citation</h2>
-          <pre>{`@article{xia2026dreamomni3,
+          <pre>{`@article{xia2025dreamomni3,
   title   = {DreamOmni3: Scribble-based Editing and Generation},
   author  = {Xia, Bin and Peng, Bohao and Liu, Jiyang and Wu, Sitong
              and Li, Jingyao and Huang, Junjia and Zhao, Xu and Wang,
-             Yitong and Chu, Ruihang and Yu, Bei and Jia, Jiaya},
-  year    = {2026}
+             Yitong and Chu, Ruihang and Yu, Bei and others},
+  journal = {arXiv preprint arXiv:2512.22525},
+  year    = {2025}
 }`}</pre>
         </section>
 

@@ -200,6 +200,66 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="overview-section" id="overview" aria-labelledby="abstract-title">
+          <article className="abstract-block">
+            <p className="overview-label">Abstract</p>
+            <h2 id="abstract-title">Precise visual control through text, images, and freehand scribbles</h2>
+            <div className="abstract-copy">
+              <p>
+                Recently, unified generation and editing models have achieved remarkable success, but their reliance on text prompts makes it difficult to specify exact edit locations and fine-grained visual details. We therefore introduce scribble-based editing and generation, enabling flexible creation through a graphical interface that combines text, images, and freehand scribbles.
+              </p>
+              <p>
+                DreamOmni3 addresses both data creation and framework design. Its synthesis pipeline covers four editing tasks—scribble and instruction-based editing, scribble and multimodal instruction-based editing, image fusion, and doodle editing—and three generation tasks—scribble and instruction-based generation, scribble and multimodal instruction-based generation, and doodle generation.
+              </p>
+              <p>
+                Instead of binary masks, DreamOmni3 jointly feeds the original image and its scribble-modified counterpart into the model. Shared index and position encodings precisely align scribbled regions, while joint training with a vision-language model improves the understanding of abstract user marks. Comprehensive benchmarks and extensive experiments demonstrate strong performance across all seven tasks.
+              </p>
+            </div>
+          </article>
+
+          <div className="scheme-comparison" aria-labelledby="scheme-title">
+            <div className="scheme-heading">
+              <p className="overview-label">Why Scribbles?</p>
+              <h2 id="scheme-title">Beyond Traditional Binary-mask Inpainting</h2>
+              <p>
+                Binary masks only indicate where to edit. Color-coded scribbles can additionally express what each region means and how multiple source and reference regions relate to one another.
+              </p>
+            </div>
+
+            <figure className="scheme-figure">
+              <img
+                src="/media/scribble-vs-binary-mask.svg"
+                alt="Comparison between the traditional binary-mask input scheme and the DreamOmni3 scribble input scheme"
+              />
+              <figcaption>Comparison of the binary-mask input scheme and the scribble input scheme.</figcaption>
+            </figure>
+
+            <div className="advantage-grid" aria-label="Advantages of scribble input">
+              <article>
+                <span>01</span>
+                <h3>Color-coded relationships</h3>
+                <p>
+                  Different brush colors create explicit correspondences between source and reference regions, making complex spatial and logical requirements easy to describe in natural language. A binary mask can only separate black from white.
+                </p>
+              </article>
+              <article>
+                <span>02</span>
+                <h3>Multiple controls in one image</h3>
+                <p>
+                  Users can draw several regions on a single image and distinguish them by color. Binary-mask workflows require a separate mask layer for every region, increasing both input complexity and computation.
+                </p>
+              </article>
+              <article>
+                <span>03</span>
+                <h3>Native fit for RGB models</h3>
+                <p>
+                  Scribbles remain embedded in natural RGB images, allowing unified generation and editing models to reuse their pretrained visual understanding. Black-and-white masks cannot exploit those capabilities as effectively.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
         <section className="result-section" id="editing" aria-labelledby="editing-title">
           <div className="section-title">
             <p>Scribble-based Editing</p>

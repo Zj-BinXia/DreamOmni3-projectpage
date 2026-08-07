@@ -200,15 +200,53 @@ export default function Home() {
         <section className="overview-figure section-pad" aria-labelledby="task-map-title">
           <div className="section-heading-row">
             <div>
-              <p className="mini-label">Task map</p>
+              <p className="mini-label">Task map · rebuilt from source assets</p>
               <h2 id="task-map-title">Editing and generation,<br />without task-specific walls.</h2>
             </div>
-            <p>The current experimental suite spans local edits, structured generation, multi-image reasoning, and free-form synthesis.</p>
+            <p>Each example below has been reconstructed from the individual images embedded in the research deck—no flattened slide screenshot.</p>
           </div>
-          <a className="figure-frame" href="/media/task-overview.png" target="_blank" rel="noreferrer" aria-label="Open the full task overview image">
-            <img src="/media/task-overview.png" alt="Overview of DreamOmni3 editing and generation tasks" loading="lazy" />
-            <span>Open full resolution <ArrowIcon /></span>
-          </a>
+          <div className="task-board">
+            <article className="task-module task-module-wide">
+              <header><span>01</span><div><b>Doodle editing</b><p>Semantic transformation</p></div></header>
+              <div className="task-pair">
+                <figure><div className="image-label">MARKED INPUT</div><img src="/media/dog-input.png" alt="Dog with a rough superhero doodle" loading="lazy" /></figure>
+                <span className="task-arrow" aria-hidden="true">→</span>
+                <figure><div className="image-label accent">RESULT</div><img src="/media/dog-result.png" alt="Dog transformed into a superhero" loading="lazy" /></figure>
+              </div>
+              <p className="task-instruction">“Turn the doodled region into a superhero costume while preserving the dog.”</p>
+            </article>
+            <article className="task-module">
+              <header><span>02</span><div><b>Instruction editing</b><p>Local removal</p></div></header>
+              <div className="task-pair compact">
+                <figure><img src="/media/car-remove-input.png" alt="Toy-car scene with a marked removal region" loading="lazy" /></figure>
+                <span className="task-arrow" aria-hidden="true">→</span>
+                <figure><img src="/media/car-remove-result.png" alt="Toy-car scene after the marked car is removed" loading="lazy" /></figure>
+              </div>
+            </article>
+            <article className="task-module">
+              <header><span>03</span><div><b>Reference editing</b><p>Object replacement</p></div></header>
+              <div className="task-pair compact">
+                <figure><img src="/media/toy-replace-input.png" alt="Teddy-bear scene with a marked target" loading="lazy" /></figure>
+                <span className="task-arrow" aria-hidden="true">→</span>
+                <figure><img src="/media/toy-replace-result.png" alt="Teddy-bear scene with a handbag inserted" loading="lazy" /></figure>
+              </div>
+            </article>
+            <article className="task-module task-module-wide task-module-dark">
+              <header><span>04</span><div><b>Attribute control</b><p>Material and color binding</p></div></header>
+              <div className="task-split-pairs">
+                <div className="task-pair compact">
+                  <figure><img src="/media/material-input.png" alt="Strawberries with a selected target" loading="lazy" /></figure>
+                  <span className="task-arrow" aria-hidden="true">→</span>
+                  <figure><img src="/media/material-result.png" alt="Selected strawberry changed to wood" loading="lazy" /></figure>
+                </div>
+                <div className="task-pair compact">
+                  <figure><img src="/media/color-input.png" alt="Handbags with a selected target" loading="lazy" /></figure>
+                  <span className="task-arrow" aria-hidden="true">→</span>
+                  <figure><img src="/media/color-result.png" alt="Selected handbag with the requested color" loading="lazy" /></figure>
+                </div>
+              </div>
+            </article>
+          </div>
         </section>
 
         <section className="editing section-pad" id="editing" aria-labelledby="editing-title">
@@ -296,13 +334,34 @@ export default function Home() {
               <div className="section-kicker"><span>05</span> Qualitative benchmark</div>
               <h2 id="benchmark-title">Follow the composition,<br />not just the prompt.</h2>
             </div>
-            <p>Across scribble-based and multimodal generation, DreamOmni3 better preserves identity, spatial binding, and the relationships implied by user marks.</p>
+            <p>A web-native reconstruction of representative deck examples. Inputs and outputs remain separate assets, so every case stays readable on any screen.</p>
           </div>
-          <a className="benchmark-frame" href="/media/benchmark.png" target="_blank" rel="noreferrer" aria-label="Open benchmark image at full resolution">
-            <img src="/media/benchmark.png" alt="Qualitative comparison of DreamOmni3 and alternative image models" loading="lazy" />
-            <span>FULL QUALITATIVE MATRIX / OPEN <ArrowIcon /></span>
-          </a>
-          <p className="asset-note">Visual examples shown on this page are taken from the current DreamOmni3 experimental presentation assets.</p>
+          <div className="rebuilt-benchmark" role="table" aria-label="DreamOmni3 qualitative editing examples">
+            <div className="benchmark-row benchmark-labels" role="row">
+              <span role="columnheader">Intent</span><span role="columnheader">Marked input</span><span role="columnheader">DreamOmni3</span>
+            </div>
+            <div className="benchmark-row" role="row">
+              <div className="benchmark-intent" role="cell"><span>01 / Remove</span><strong>Erase the selected car and restore the parking space.</strong></div>
+              <figure role="cell"><img src="/media/car-remove-input.png" alt="Marked car removal input" loading="lazy" /></figure>
+              <figure role="cell"><img src="/media/car-remove-result.png" alt="Car removal result" loading="lazy" /></figure>
+            </div>
+            <div className="benchmark-row" role="row">
+              <div className="benchmark-intent" role="cell"><span>02 / Replace</span><strong>Replace the selected toy with a handbag.</strong></div>
+              <figure role="cell"><img src="/media/toy-replace-input.png" alt="Marked object replacement input" loading="lazy" /></figure>
+              <figure role="cell"><img src="/media/toy-replace-result.png" alt="Object replacement result" loading="lazy" /></figure>
+            </div>
+            <div className="benchmark-row" role="row">
+              <div className="benchmark-intent" role="cell"><span>03 / Material</span><strong>Give only the selected strawberry a wooden material.</strong></div>
+              <figure role="cell"><img src="/media/material-input.png" alt="Marked material-editing input" loading="lazy" /></figure>
+              <figure role="cell"><img src="/media/material-result.png" alt="Material-editing result" loading="lazy" /></figure>
+            </div>
+            <div className="benchmark-row" role="row">
+              <div className="benchmark-intent" role="cell"><span>04 / Color</span><strong>Change the selected bag while preserving the scene.</strong></div>
+              <figure role="cell"><img src="/media/color-input.png" alt="Marked color-editing input" loading="lazy" /></figure>
+              <figure role="cell"><img src="/media/color-result.png" alt="Color-editing result" loading="lazy" /></figure>
+            </div>
+          </div>
+          <p className="asset-note">Rebuilt from individual PNG assets embedded in the DreamOmni3 presentation—not from a screenshot of the slide.</p>
         </section>
 
         <section className="citation" id="citation" aria-labelledby="citation-title">

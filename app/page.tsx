@@ -74,18 +74,26 @@ function ComparisonCase({ item, prefix }: { item: QualitativeCase; prefix: strin
 
 const editingGroups = [
   {
+    id: "edit-instruction",
+    navLabel: "Instruction-based Editing",
     title: "Scribble and Instruction-based Editing",
     cases: editingCases.filter((item) => item.task === "Scribble and instruction-based editing"),
   },
   {
+    id: "edit-multimodal",
+    navLabel: "Multimodal Editing",
     title: "Scribble and Multimodal Instruction-based Editing",
     cases: editingCases.filter((item) => item.task === "Scribble and multimodal instruction-based editing"),
   },
   {
+    id: "edit-doodle",
+    navLabel: "Doodle Editing",
     title: "Doodle Editing",
     cases: editingCases.filter((item) => item.task === "Doodle editing"),
   },
   {
+    id: "edit-fusion",
+    navLabel: "Image Fusion",
     title: "Image Fusion",
     cases: editingCases.filter((item) => item.task === "Image fusion"),
   },
@@ -93,33 +101,41 @@ const editingGroups = [
 
 const generationGroups = [
   {
+    id: "gen-instruction",
+    navLabel: "Instruction-based Generation",
     title: "Scribble and Instruction-based Generation",
     cases: generationCases.filter((item) => item.task === "Scribble and instruction-based generation"),
   },
   {
+    id: "gen-multimodal",
+    navLabel: "Multimodal Generation",
     title: "Scribble and Multimodal Instruction-based Generation",
     cases: generationCases.filter((item) => item.task === "Scribble and multimodal instruction-based generation"),
   },
   {
+    id: "gen-doodle",
+    navLabel: "Doodle Generation",
     title: "Doodle Generation",
     cases: generationCases.filter((item) => item.task === "Doodle generation"),
   },
 ];
 
 function ResultGroup({
+  id,
   index,
   title,
   items,
 }: {
+  id: string;
   index: number;
   title: string;
   items: QualitativeCase[];
 }) {
   return (
-    <section className="task-group" aria-labelledby={`task-group-${title.toLowerCase().replaceAll(" ", "-")}`}>
+    <section className="task-group" id={id} aria-labelledby={`${id}-title`}>
       <header className="task-group-title">
         <span>{String(index).padStart(2, "0")}</span>
-        <h3 id={`task-group-${title.toLowerCase().replaceAll(" ", "-")}`}>{title}</h3>
+        <h3 id={`${id}-title`}>{title}</h3>
       </header>
       <div className="example-list">
         {items.map((item) => <ExampleFlow item={item} key={item.id} />)}
@@ -138,11 +154,25 @@ export default function Home() {
       <aside className="side-nav" aria-label="Project sections">
         <a className="side-brand" href="#top">DreamOmni3</a>
         <nav>
-          <a href="#paper-info">Paper Info</a>
-          <a href="#editing">Editing Results</a>
-          <a href="#generation">Generation Results</a>
-          <a href="#comparisons">Comparisons</a>
-          <a href="#citation">Citation</a>
+          <a className="nav-paper" href="#paper-info">Paper Info</a>
+          <div className="nav-group">
+            <a className="nav-main" href="#editing">Editing Results</a>
+            <div className="sub-nav" aria-label="Editing task types">
+              {editingGroups.map((group) => (
+                <a href={`#${group.id}`} key={group.id}>{group.navLabel}</a>
+              ))}
+            </div>
+          </div>
+          <div className="nav-group">
+            <a className="nav-main" href="#generation">Generation Results</a>
+            <div className="sub-nav" aria-label="Generation task types">
+              {generationGroups.map((group) => (
+                <a href={`#${group.id}`} key={group.id}>{group.navLabel}</a>
+              ))}
+            </div>
+          </div>
+          <a className="nav-comparisons" href="#comparisons">Comparisons</a>
+          <a className="nav-citation" href="#citation">Citation</a>
         </nav>
         <p>All images are extracted from the original DreamOmni3 presentation.</p>
       </aside>
@@ -177,7 +207,7 @@ export default function Home() {
           </div>
           <div className="task-groups">
             {editingGroups.map((group, index) => (
-              <ResultGroup index={index + 1} title={group.title} items={group.cases} key={group.title} />
+              <ResultGroup id={group.id} index={index + 1} title={group.title} items={group.cases} key={group.title} />
             ))}
           </div>
         </section>
@@ -190,7 +220,7 @@ export default function Home() {
           </div>
           <div className="task-groups">
             {generationGroups.map((group, index) => (
-              <ResultGroup index={index + 1} title={group.title} items={group.cases} key={group.title} />
+              <ResultGroup id={group.id} index={index + 1} title={group.title} items={group.cases} key={group.title} />
             ))}
           </div>
         </section>

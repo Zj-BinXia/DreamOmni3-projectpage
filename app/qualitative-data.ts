@@ -143,7 +143,7 @@ export const editingCases: QualitativeCase[] = [
     id: "14",
     task: "Image fusion",
     instruction: "The man walks on the rail. Fuse the image.",
-    inputs: editingInputs("14", 2),
+    inputs: ["/qualitative/editing/e14-input-2.webp"],
     models: modelPaths("editing", "14"),
   },
 ];

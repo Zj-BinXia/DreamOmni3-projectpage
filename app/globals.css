@@ -574,35 +574,6 @@ a {
   margin: 0 0 24px;
 }
 
-.figure-frame,
-.benchmark-frame {
-  background: #fff;
-  border: 1px solid var(--ink);
-  display: block;
-  padding: 16px;
-  position: relative;
-}
-
-.figure-frame img,
-.benchmark-frame img {
-  margin: 0 auto;
-  width: 100%;
-}
-
-.figure-frame > span,
-.benchmark-frame > span {
-  background: var(--ink);
-  bottom: 16px;
-  color: #fff;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  padding: 10px 12px;
-  position: absolute;
-  right: 16px;
-  text-transform: uppercase;
-}
-
 .task-board {
   display: grid;
   gap: 14px;
@@ -1108,11 +1079,6 @@ a {
 
 .benchmark .section-kicker {
   margin-bottom: 24px;
-}
-
-.benchmark-frame {
-  background: #fff;
-  box-shadow: 14px 14px 0 var(--ink);
 }
 
 .rebuilt-benchmark {

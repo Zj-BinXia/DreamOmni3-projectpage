@@ -72,6 +72,62 @@ function ComparisonCase({ item, prefix }: { item: QualitativeCase; prefix: strin
   );
 }
 
+const editingGroups = [
+  {
+    title: "Scribble and Instruction-based Editing",
+    cases: editingCases.filter((item) => item.task === "Scribble and instruction-based editing"),
+  },
+  {
+    title: "Scribble and Multimodal Instruction-based Editing",
+    cases: editingCases.filter((item) => item.task === "Scribble and multimodal instruction-based editing"),
+  },
+  {
+    title: "Doodle Editing",
+    cases: editingCases.filter((item) => item.task === "Doodle editing"),
+  },
+  {
+    title: "Image Fusion",
+    cases: editingCases.filter((item) => item.task === "Image fusion"),
+  },
+];
+
+const generationGroups = [
+  {
+    title: "Scribble and Instruction-based Generation",
+    cases: generationCases.filter((item) => item.task === "Scribble and instruction-based generation"),
+  },
+  {
+    title: "Scribble and Multimodal Instruction-based Generation",
+    cases: generationCases.filter((item) => item.task === "Scribble and multimodal instruction-based generation"),
+  },
+  {
+    title: "Doodle Generation",
+    cases: generationCases.filter((item) => item.task === "Doodle generation"),
+  },
+];
+
+function ResultGroup({
+  index,
+  title,
+  items,
+}: {
+  index: number;
+  title: string;
+  items: QualitativeCase[];
+}) {
+  return (
+    <section className="task-group" aria-labelledby={`task-group-${title.toLowerCase().replaceAll(" ", "-")}`}>
+      <header className="task-group-title">
+        <span>{String(index).padStart(2, "0")}</span>
+        <h3 id={`task-group-${title.toLowerCase().replaceAll(" ", "-")}`}>{title}</h3>
+      </header>
+      <div className="example-list">
+        {items.map((item) => <ExampleFlow item={item} key={item.id} />)}
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   const heroCase = editingCases[4];
 
@@ -117,10 +173,12 @@ export default function Home() {
           <div className="section-title">
             <p>Scribble-based Editing</p>
             <h2 id="editing-title">Editing Results</h2>
-            <span>1–2 images + instruction → result</span>
+            <span>Four editing tasks · 1–2 images + instruction → result</span>
           </div>
-          <div className="example-list">
-            {editingCases.map((item) => <ExampleFlow item={item} key={item.id} />)}
+          <div className="task-groups">
+            {editingGroups.map((group, index) => (
+              <ResultGroup index={index + 1} title={group.title} items={group.cases} key={group.title} />
+            ))}
           </div>
         </section>
 
@@ -128,10 +186,12 @@ export default function Home() {
           <div className="section-title">
             <p>Scribble-based Generation</p>
             <h2 id="generation-title">Generation Results</h2>
-            <span>1–4 images + instruction → result</span>
+            <span>Three generation tasks · 1–4 images + instruction → result</span>
           </div>
-          <div className="example-list">
-            {generationCases.map((item) => <ExampleFlow item={item} key={item.id} />)}
+          <div className="task-groups">
+            {generationGroups.map((group, index) => (
+              <ResultGroup index={index + 1} title={group.title} items={group.cases} key={group.title} />
+            ))}
           </div>
         </section>
 

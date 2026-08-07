@@ -24,15 +24,24 @@ function ExampleFlow({ item, eager = false }: { item: QualitativeCase; eager?: b
         <strong>{item.task}</strong>
       </div>
       <div className="example-flow">
-        <div className={`input-set input-count-${item.inputs.length}`}>
+        <div className={`condition-grid condition-count-${item.inputs.length}`}>
           {item.inputs.map((src, index) => (
-            <MediaCard src={src} label={`Image ${index + 1}`} eager={eager} key={src} />
+            <figure className="condition-panel" key={src}>
+              <div className="image-stage">
+                <img src={src} alt={`Condition image ${index + 1}`} loading={eager ? "eager" : "lazy"} />
+              </div>
+              <figcaption>Image {index + 1}</figcaption>
+            </figure>
           ))}
         </div>
-        <div className="flow-symbol" aria-hidden="true">→</div>
-        <MediaCard src={item.models.dreamomni3} label="DreamOmni3 Result" eager={eager} />
+        <figure className="target-panel">
+          <div className="image-stage">
+            <img src={item.models.dreamomni3} alt={`DreamOmni3 result for ${item.instruction}`} loading={eager ? "eager" : "lazy"} />
+          </div>
+          <figcaption>Result</figcaption>
+          <p className="target-instruction">{item.instruction}</p>
+        </figure>
       </div>
-      <p className="instruction"><span>Instruction</span>{item.instruction}</p>
     </article>
   );
 }

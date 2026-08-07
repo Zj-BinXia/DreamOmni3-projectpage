@@ -224,7 +224,11 @@ a {
   max-width: 1376px;
 }
 
-.example-list,
+.example-list {
+  display: grid;
+  gap: 26px;
+}
+
 .comparison-list {
   display: grid;
   gap: 42px;
@@ -235,7 +239,10 @@ a {
   border: 1px solid var(--line);
   border-radius: 6px;
   box-shadow: 0 8px 30px rgba(37, 19, 63, 0.06);
-  padding: 22px;
+  margin: 0 auto;
+  max-width: 1080px;
+  padding: 14px;
+  width: 100%;
 }
 
 .example-meta {
@@ -244,8 +251,8 @@ a {
   display: flex;
   gap: 14px;
   justify-content: space-between;
-  margin-bottom: 22px;
-  padding-bottom: 12px;
+  margin-bottom: 12px;
+  padding: 0 2px 9px;
 }
 
 .example-meta span {
@@ -264,36 +271,85 @@ a {
 }
 
 .example-flow {
-  align-items: center;
+  align-items: stretch;
   display: grid;
-  gap: 18px;
-  grid-template-columns: minmax(0, 1fr) 32px minmax(220px, 0.55fr);
+  gap: 8px;
+  grid-template-columns: minmax(180px, 0.34fr) minmax(0, 0.66fr);
+  height: clamp(320px, 36vw, 500px);
 }
 
-.input-set {
-  align-items: start;
+.condition-grid {
   display: grid;
-  gap: 12px;
+  gap: 8px;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  min-height: 0;
+}
+
+.condition-count-1 {
+  grid-template-rows: 1fr;
+}
+
+.condition-count-3,
+.condition-count-4 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
 }
 
-.input-count-1 {
-  grid-template-columns: minmax(0, 1fr);
+.condition-panel,
+.target-panel {
+  background: #15131a;
+  border-radius: 3px;
+  margin: 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
 }
 
-.input-count-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.condition-panel .image-stage,
+.target-panel .image-stage {
+  background: #15131a;
+  border: 0;
+  height: 100%;
+  padding: 0;
 }
 
-.input-count-4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.condition-panel .image-stage img,
+.target-panel .image-stage img {
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
 }
 
-.flow-symbol {
-  color: var(--purple);
+.condition-panel figcaption,
+.target-panel figcaption {
+  background: rgba(24, 20, 29, 0.72);
+  border-radius: 3px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  left: 9px;
+  padding: 4px 7px;
+  position: absolute;
+  top: 9px;
+  z-index: 2;
+}
+
+.target-instruction {
+  background: rgba(24, 20, 29, 0.72);
+  bottom: 22px;
+  color: #fff;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 30px;
+  font-size: clamp(13px, 1.25vw, 18px);
+  left: 18px;
+  line-height: 1.35;
+  margin: 0;
+  padding: 9px 12px;
+  position: absolute;
+  right: 18px;
   text-align: center;
+  z-index: 2;
 }
 
 .media-card,
@@ -326,32 +382,6 @@ a {
   font-weight: 700;
   padding-top: 7px;
   text-align: center;
-}
-
-.example-flow > .media-card figcaption {
-  color: var(--purple);
-}
-
-.instruction {
-  align-items: baseline;
-  background: var(--purple-soft);
-  border-left: 4px solid var(--purple);
-  display: flex;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 17px;
-  gap: 14px;
-  margin: 22px 0 0;
-  padding: 13px 16px;
-}
-
-.instruction span {
-  color: var(--purple);
-  flex: 0 0 auto;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .comparison-section {
@@ -528,10 +558,6 @@ footer a {
     padding-top: 68px;
   }
 
-  .example-flow {
-    grid-template-columns: minmax(0, 1fr) 28px minmax(220px, 0.7fr);
-  }
-
   .model-grid {
     grid-template-columns: repeat(7, minmax(180px, 1fr));
   }
@@ -576,22 +602,26 @@ footer a {
 
   .example-flow {
     grid-template-columns: 1fr;
+    height: auto;
   }
 
-  .flow-symbol {
-    transform: rotate(90deg);
-  }
-
-  .input-count-3,
-  .input-count-4 {
+  .condition-grid,
+  .condition-count-3,
+  .condition-count-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
   }
 
-  .instruction {
-    align-items: flex-start;
-    flex-direction: column;
-    font-size: 16px;
-    gap: 5px;
+  .condition-panel {
+    height: 190px;
+  }
+
+  .condition-count-1 .condition-panel {
+    height: 260px;
+  }
+
+  .target-panel {
+    height: 380px;
   }
 
   .comparison-case > header {
@@ -618,10 +648,25 @@ footer a {
     margin-bottom: 42px;
   }
 
-  .input-set,
-  .input-count-3,
-  .input-count-4 {
+  .condition-grid,
+  .condition-count-3,
+  .condition-count-4 {
     grid-template-columns: 1fr;
+  }
+
+  .condition-panel,
+  .condition-count-1 .condition-panel {
+    height: 220px;
+  }
+
+  .target-panel {
+    height: 320px;
+  }
+
+  .target-instruction {
+    bottom: 12px;
+    left: 10px;
+    right: 10px;
   }
 
   .comparison-inputs {

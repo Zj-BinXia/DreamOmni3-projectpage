@@ -1,21 +1,10 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import "./globals.css";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = await headers();
-  const rawHost =
-    requestHeaders.get("x-forwarded-host") ??
-    requestHeaders.get("host") ??
-    "localhost:3000";
-  const host = rawHost.replace(/[^a-zA-Z0-9.:-]/g, "");
-  const protocol =
-    requestHeaders.get("x-forwarded-proto") ??
-    (host.startsWith("localhost") ? "http" : "https");
-  const origin = `${protocol}://${host}`;
-  const title = "DreamOmni3 — Unified Multimodal Image Intelligence";
+export function generateMetadata(): Metadata {
+  const title = "DreamOmni3 — Scribble-based Editing and Generation";
   const description =
-    "DreamOmni3 unifies scribble, reference, and instruction-driven image generation and editing.";
+    "DreamOmni3 combines freehand scribbles, text, and reference images for precise image editing and controllable generation.";
 
   return {
     title,
@@ -28,13 +17,11 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       type: "website",
-      images: [{ url: `${origin}/og.png`, width: 1792, height: 930 }],
     },
     twitter: {
-      card: "summary_large_image",
+      card: "summary",
       title,
       description,
-      images: [`${origin}/og.png`],
     },
   };
 }

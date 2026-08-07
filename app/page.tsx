@@ -1,390 +1,162 @@
-const editingCases = [
-  {
-    tag: "Doodle editing",
-    title: "Turn a rough mark into a precise visual change.",
-    prompt: "Give the dog a superhero cape while preserving its identity and the beach scene.",
-    input: "/media/dog-input.png",
-    result: "/media/dog-result.png",
-  },
-  {
-    tag: "Structure control",
-    title: "Translate hand-drawn structure into a finished character.",
-    prompt: "Render the sketched figure as an anime boy, keeping the original road and pose.",
-    input: "/media/anime-input.png",
-    result: "/media/anime-result.png",
-  },
-  {
-    tag: "Text rendering",
-    title: "Edit words without losing the scene.",
-    prompt: "Render the handwritten message naturally on the plane inside the original photograph.",
-    input: "/media/text-input.png",
-    result: "/media/text-result.png",
-  },
-  {
-    tag: "Object removal",
-    title: "Understand the region, then rebuild what belongs behind it.",
-    prompt: "Remove the selected apple and recover the surrounding fruit arrangement.",
-    input: "/media/apple-input.png",
-    result: "/media/apple-result.png",
-  },
-  {
-    tag: "Reference insertion",
-    title: "Move an identity across images and contexts.",
-    prompt: "Insert the selected toy into the marked position on the sofa.",
-    input: "/media/toy-input.png",
-    result: "/media/toy-result.png",
-  },
-  {
-    tag: "Appearance transfer",
-    title: "Borrow the right attribute—not the whole image.",
-    prompt: "Transfer only the reference hairstyle while preserving the group photo.",
-    input: "/media/hair-input.png",
-    result: "/media/hair-result.png",
-  },
-];
+import {
+  editingCases,
+  generationCases,
+  modelOrder,
+  type QualitativeCase,
+} from "./qualitative-data";
 
-const multiReference = [
-  {
-    src: "/media/hero-scene.png",
-    label: "Scene composition",
-    copy: "Place two referenced subjects in one coherent living-room scene.",
-  },
-  {
-    src: "/media/hero-volcano.png",
-    label: "Relational generation",
-    copy: "Preserve two identities, their relation, and the requested environment.",
-  },
-  {
-    src: "/media/hero-doodle.png",
-    label: "Doodle generation",
-    copy: "Interpret the drawing as spatial intent rather than decoration.",
-  },
-  {
-    src: "/media/multi-car.png",
-    label: "Multi-object grounding",
-    copy: "Bind several objects to explicit marked locations in one frame.",
-  },
-  {
-    src: "/media/multi-texture.png",
-    label: "Texture binding",
-    copy: "Apply the supplied visual material to the correct target object.",
-  },
-  {
-    src: "/media/multi-underwater.png",
-    label: "Open-world creation",
-    copy: "Expand a simple sketch into a plausible, atmospheric world.",
-  },
-];
+function MediaCard({ src, label, eager = false }: { src: string; label: string; eager?: boolean }) {
+  return (
+    <figure className="media-card">
+      <div className="image-stage">
+        <img src={src} alt={label} loading={eager ? "eager" : "lazy"} />
+      </div>
+      <figcaption>{label}</figcaption>
+    </figure>
+  );
+}
 
-const navItems = [
-  ["00", "Overview", "#overview"],
-  ["01", "Capabilities", "#capabilities"],
-  ["02", "Editing", "#editing"],
-  ["03", "Generation", "#generation"],
-  ["04", "Method", "#method"],
-  ["05", "Benchmark", "#benchmark"],
-  ["06", "Citation", "#citation"],
-];
+function ExampleFlow({ item, eager = false }: { item: QualitativeCase; eager?: boolean }) {
+  return (
+    <article className="example-card">
+      <div className="example-meta">
+        <span>Example {item.id}</span>
+        <strong>{item.task}</strong>
+      </div>
+      <div className="example-flow">
+        <div className={`input-set input-count-${item.inputs.length}`}>
+          {item.inputs.map((src, index) => (
+            <MediaCard src={src} label={`Image ${index + 1}`} eager={eager} key={src} />
+          ))}
+        </div>
+        <div className="flow-symbol" aria-hidden="true">→</div>
+        <MediaCard src={item.models.dreamomni3} label="DreamOmni3 Result" eager={eager} />
+      </div>
+      <p className="instruction"><span>Instruction</span>{item.instruction}</p>
+    </article>
+  );
+}
 
-function ArrowIcon() {
-  return <span aria-hidden="true">↗</span>;
+function ComparisonCase({ item, prefix }: { item: QualitativeCase; prefix: string }) {
+  return (
+    <article className="comparison-case">
+      <header>
+        <span>{prefix} {item.id}</span>
+        <p>{item.instruction}</p>
+      </header>
+      <div className="comparison-inputs">
+        {item.inputs.map((src, index) => (
+          <MediaCard src={src} label={`Input ${index + 1}`} key={src} />
+        ))}
+      </div>
+      <div className="model-grid">
+        {modelOrder.map(([key, label]) => (
+          <figure className={key === "dreamomni3" ? "model-result ours" : "model-result"} key={key}>
+            <div className="image-stage">
+              <img src={item.models[key]} alt={`${label} result for ${item.instruction}`} loading="lazy" />
+            </div>
+            <figcaption>{label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </article>
+  );
 }
 
 export default function Home() {
-  return (
-    <main>
-      <a className="skip-link" href="#overview">
-        Skip to project overview
-      </a>
+  const heroCase = editingCases[4];
 
-      <aside className="sidebar" aria-label="Project sections">
-        <a className="brand" href="#top" aria-label="DreamOmni3 home">
-          <span className="brand-mark">D3</span>
-          <span>DreamOmni3</span>
-        </a>
+  return (
+    <main id="top">
+      <a className="skip-link" href="#paper-info">Skip to project information</a>
+
+      <aside className="side-nav" aria-label="Project sections">
+        <a className="side-brand" href="#top">DreamOmni3</a>
         <nav>
-          {navItems.map(([number, label, href]) => (
-            <a key={href} href={href}>
-              <span>{number}</span>
-              {label}
-            </a>
-          ))}
+          <a href="#paper-info">Paper Info</a>
+          <a href="#editing">Editing Results</a>
+          <a href="#generation">Generation Results</a>
+          <a href="#comparisons">Comparisons</a>
+          <a href="#citation">Citation</a>
         </nav>
-        <div className="sidebar-note">
-          <span className="pulse-dot" />
-          Research preview · 2026
-        </div>
+        <p>All images are extracted from the original DreamOmni3 presentation.</p>
       </aside>
 
-      <div className="page-shell" id="top">
-        <div className="announcement">
-          <span>Unified image intelligence</span>
-          <span className="announcement-center">Scribble · Reference · Language</span>
-          <span>DreamOmni3 / 2026</span>
-        </div>
-
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="eyebrow"><span>Research preview</span> One model. Any visual intent.</p>
-            <h1 id="hero-title">
-              Dream<span>Omni</span>3
-            </h1>
-            <p className="hero-deck">
-              Unified multimodal image generation and editing through marks,
-              references, and natural language.
-            </p>
-            <div className="hero-meta">
-              <p><strong>DreamOmni3 Research Team</strong><br />Project page · 2026</p>
-              <div className="resource-links" aria-label="Project resources">
-                <a href="#overview">Overview <ArrowIcon /></a>
-                <a href="#citation">BibTeX <ArrowIcon /></a>
-                <span aria-label="Paper coming soon">Paper · soon</span>
-              </div>
-            </div>
+      <div className="project-page">
+        <section className="paper-info" id="paper-info" aria-labelledby="title">
+          <p className="project-label">DreamOmni3 Project Page</p>
+          <h1 id="title">DreamOmni3: Scribble-based Editing and Generation</h1>
+          <p className="authors">
+            <a href="mailto:zjbinxia@gmail.com">Bin Xia</a>, Bohao Peng, Jiyang Liu, Sitong Wu, Jingyao Li,
+            Junjia Huang, Xu Zhao, Yitong Wang, Ruihang Chu, Bei Yu, Jiaya Jia
+          </p>
+          <p className="affiliations">
+            The Chinese University of Hong Kong · ByteDance · The Hong Kong University of Science and Technology
+          </p>
+          <div className="resource-links">
+            <a href="/DreamOmni3_TPAMI.pdf">Paper</a>
+            <a href="#editing">Results</a>
+            <a href="#comparisons">Comparisons</a>
           </div>
 
-          <div className="hero-visual" aria-label="Selected DreamOmni3 results">
-            <div className="hero-grid-label">OUTPUT SPACE / 03</div>
-            <figure className="hero-card hero-card-main">
-              <img src="/media/hero-scene.png" alt="A generated living room scene with a woman and a cat" />
-              <figcaption><span>01</span> Multi-reference scene</figcaption>
-            </figure>
-            <figure className="hero-card hero-card-top">
-              <img src="/media/hero-volcano.png" alt="Two referenced people shaking hands in front of a volcano" />
-              <figcaption><span>02</span> Relational composition</figcaption>
-            </figure>
-            <figure className="hero-card hero-card-bottom">
-              <img src="/media/hero-doodle.png" alt="A generated cartoon scene of a person watering a tree" />
-              <figcaption><span>03</span> Doodle to world</figcaption>
-            </figure>
-            <div className="scribble-ring" aria-hidden="true" />
-          </div>
-
-          <div className="hero-stats" aria-label="Project highlights">
-            <div><strong>8+</strong><span>task families</span></div>
-            <div><strong>N</strong><span>reference inputs</span></div>
-            <div><strong>1</strong><span>unified model</span></div>
-            <p>Draw it. Point to it. Describe it. DreamOmni3 turns mixed visual intent into one coherent result.</p>
+          <div className="hero-demo">
+            <ExampleFlow item={heroCase} eager />
           </div>
         </section>
 
-        <section className="overview section-pad" id="overview" aria-labelledby="overview-title">
-          <div className="section-kicker"><span>00</span> Overview</div>
-          <div className="overview-grid">
-            <h2 id="overview-title">A more natural way to ask images to change.</h2>
-            <div className="overview-copy">
-              <p className="lead">Language is powerful—but not every visual relationship is easy to put into words.</p>
-              <p>DreamOmni3 combines free-form instructions with scribbles, masks, and multiple references. The model jointly understands <em>what</em> should change, <em>where</em> it belongs, and <em>which</em> visual attributes should be carried into the result.</p>
-              <p>One shared formulation supports precise local edits, reference-driven generation, image fusion, spatial composition, and open-ended doodle generation.</p>
-            </div>
+        <section className="result-section" id="editing" aria-labelledby="editing-title">
+          <div className="section-title">
+            <p>Scribble-based Editing</p>
+            <h2 id="editing-title">Editing Results</h2>
+            <span>1–2 images + instruction → result</span>
           </div>
-          <div className="manifesto-row" aria-label="DreamOmni3 interaction modes">
-            <span>Say it</span><i>+</i><span>Sketch it</span><i>+</i><span>Show it</span><i>=</i><strong>Make it</strong>
+          <div className="example-list">
+            {editingCases.map((item) => <ExampleFlow item={item} key={item.id} />)}
           </div>
         </section>
 
-        <section className="capabilities" id="capabilities" aria-labelledby="capabilities-title">
-          <div className="capabilities-heading">
-            <div className="section-kicker light"><span>01</span> Capabilities</div>
-            <h2 id="capabilities-title">A single visual grammar.</h2>
-            <p>Different tasks become different combinations of the same three ingredients.</p>
+        <section className="result-section" id="generation" aria-labelledby="generation-title">
+          <div className="section-title">
+            <p>Scribble-based Generation</p>
+            <h2 id="generation-title">Generation Results</h2>
+            <span>1–4 images + instruction → result</span>
           </div>
-          <div className="capability-list">
-            <article><span>01</span><h3>Scribble editing</h3><p>Use marks as direct, editable spatial intent.</p></article>
-            <article><span>02</span><h3>Reference binding</h3><p>Transfer identities, materials, styles, or objects selectively.</p></article>
-            <article><span>03</span><h3>Image fusion</h3><p>Combine several inputs while keeping the result visually coherent.</p></article>
-            <article><span>04</span><h3>Doodle generation</h3><p>Turn rough structure into a complete scene or object.</p></article>
+          <div className="example-list">
+            {generationCases.map((item) => <ExampleFlow item={item} key={item.id} />)}
           </div>
         </section>
 
-        <section className="overview-figure section-pad" aria-labelledby="task-map-title">
-          <div className="section-heading-row">
-            <div>
-              <p className="mini-label">Task map · rebuilt from source assets</p>
-              <h2 id="task-map-title">Editing and generation,<br />without task-specific walls.</h2>
-            </div>
-            <p>Each example below has been reconstructed from the individual images embedded in the research deck—no flattened slide screenshot.</p>
+        <section className="comparison-section" id="comparisons" aria-labelledby="comparison-title">
+          <div className="section-title">
+            <p>Qualitative Benchmark</p>
+            <h2 id="comparison-title">Compare with the Alternatives</h2>
+            <span>Every image is shown in full, without cropping.</span>
           </div>
-          <div className="task-board">
-            <article className="task-module task-module-wide">
-              <header><span>01</span><div><b>Doodle editing</b><p>Semantic transformation</p></div></header>
-              <div className="task-pair">
-                <figure><div className="image-label">MARKED INPUT</div><img src="/media/dog-input.png" alt="Dog with a rough superhero doodle" loading="lazy" /></figure>
-                <span className="task-arrow" aria-hidden="true">→</span>
-                <figure><div className="image-label accent">RESULT</div><img src="/media/dog-result.png" alt="Dog transformed into a superhero" loading="lazy" /></figure>
-              </div>
-              <p className="task-instruction">“Turn the doodled region into a superhero costume while preserving the dog.”</p>
-            </article>
-            <article className="task-module">
-              <header><span>02</span><div><b>Instruction editing</b><p>Local removal</p></div></header>
-              <div className="task-pair compact">
-                <figure><img src="/media/car-remove-input.png" alt="Toy-car scene with a marked removal region" loading="lazy" /></figure>
-                <span className="task-arrow" aria-hidden="true">→</span>
-                <figure><img src="/media/car-remove-result.png" alt="Toy-car scene after the marked car is removed" loading="lazy" /></figure>
-              </div>
-            </article>
-            <article className="task-module">
-              <header><span>03</span><div><b>Reference editing</b><p>Object replacement</p></div></header>
-              <div className="task-pair compact">
-                <figure><img src="/media/toy-replace-input.png" alt="Teddy-bear scene with a marked target" loading="lazy" /></figure>
-                <span className="task-arrow" aria-hidden="true">→</span>
-                <figure><img src="/media/toy-replace-result.png" alt="Teddy-bear scene with a handbag inserted" loading="lazy" /></figure>
-              </div>
-            </article>
-            <article className="task-module task-module-wide task-module-dark">
-              <header><span>04</span><div><b>Attribute control</b><p>Material and color binding</p></div></header>
-              <div className="task-split-pairs">
-                <div className="task-pair compact">
-                  <figure><img src="/media/material-input.png" alt="Strawberries with a selected target" loading="lazy" /></figure>
-                  <span className="task-arrow" aria-hidden="true">→</span>
-                  <figure><img src="/media/material-result.png" alt="Selected strawberry changed to wood" loading="lazy" /></figure>
-                </div>
-                <div className="task-pair compact">
-                  <figure><img src="/media/color-input.png" alt="Handbags with a selected target" loading="lazy" /></figure>
-                  <span className="task-arrow" aria-hidden="true">→</span>
-                  <figure><img src="/media/color-result.png" alt="Selected handbag with the requested color" loading="lazy" /></figure>
-                </div>
-              </div>
-            </article>
-          </div>
-        </section>
 
-        <section className="editing section-pad" id="editing" aria-labelledby="editing-title">
-          <div className="section-kicker"><span>02</span> Instruction-based editing</div>
-          <div className="editing-intro">
-            <h2 id="editing-title">From mark<br />to meaning.</h2>
-            <p>A red circle is not just a mask. A doodle is not just a line. DreamOmni3 reads marks together with text and image context, then edits only what the user intended.</p>
+          <h3 className="comparison-group-title">Scribble-based Editing</h3>
+          <div className="comparison-list">
+            {editingCases.map((item) => <ComparisonCase item={item} prefix="Editing" key={item.id} />)}
           </div>
-          <div className="case-list">
-            {editingCases.map((item, index) => (
-              <article className="case-card" key={item.tag}>
-                <div className="case-copy">
-                  <span className="case-number">0{index + 1}</span>
-                  <p className="case-tag">{item.tag}</p>
-                  <h3>{item.title}</h3>
-                  <p className="prompt">“{item.prompt}”</p>
-                </div>
-                <figure>
-                  <div className="image-label">INPUT</div>
-                  <img src={item.input} alt={`${item.tag} input`} loading="lazy" />
-                </figure>
-                <div className="case-arrow" aria-hidden="true">→</div>
-                <figure>
-                  <div className="image-label accent">DREAMOMNI3</div>
-                  <img src={item.result} alt={`${item.tag} result`} loading="lazy" />
-                </figure>
-              </article>
-            ))}
-          </div>
-        </section>
 
-        <section className="generation" id="generation" aria-labelledby="generation-title">
-          <div className="generation-header">
-            <div className="section-kicker light"><span>03</span> Multi-reference generation</div>
-            <h2 id="generation-title">Many inputs.<br /><em>One</em> visual thought.</h2>
-            <p>DreamOmni3 can bind people, objects, spatial relationships, textures, and style cues from several inputs—without flattening them into a collage.</p>
+          <h3 className="comparison-group-title generation-comparison-title">Scribble-based Generation</h3>
+          <div className="comparison-list">
+            {generationCases.map((item) => <ComparisonCase item={item} prefix="Generation" key={item.id} />)}
           </div>
-          <div className="generation-grid">
-            {multiReference.map((item, index) => (
-              <figure key={item.label} className={`generation-card generation-card-${index + 1}`}>
-                <img src={item.src} alt={item.copy} loading="lazy" />
-                <figcaption>
-                  <span>0{index + 1}</span>
-                  <div><strong>{item.label}</strong><p>{item.copy}</p></div>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-
-        <section className="method section-pad" id="method" aria-labelledby="method-title">
-          <div className="section-kicker"><span>04</span> Method</div>
-          <div className="method-intro">
-            <h2 id="method-title">One encoding scheme for every kind of visual cue.</h2>
-            <p>The core idea is simple: jointly encode images, marks, and language so the model can reason over their relationships before synthesizing the output.</p>
-          </div>
-          <div className="pipeline" aria-label="DreamOmni3 conceptual pipeline">
-            <article>
-              <div className="pipeline-top"><span>01</span><b>Perceive</b></div>
-              <div className="token-stack"><i>IMG 1</i><i>SCRIBBLE</i><i>IMG N</i></div>
-              <p>Images and user marks remain distinct, traceable signals.</p>
-            </article>
-            <div className="pipeline-arrow" aria-hidden="true">↗</div>
-            <article className="pipeline-highlight">
-              <div className="pipeline-top"><span>02</span><b>Plan</b></div>
-              <div className="relation-map"><i>who</i><i>where</i><i>how</i></div>
-              <p>Language resolves the intended relation among every input.</p>
-            </article>
-            <div className="pipeline-arrow" aria-hidden="true">↗</div>
-            <article>
-              <div className="pipeline-top"><span>03</span><b>Render</b></div>
-              <img className="pipeline-image" src="/media/fusion-result.png" alt="A coherent multi-input generation result" loading="lazy" />
-              <p>A diffusion transformer produces one coherent visual answer.</p>
-            </article>
-          </div>
-          <div className="method-note">
-            <span>Design principle</span>
-            <p><strong>Same model, same interface, variable intent.</strong> No separate tool or pipeline is required for each editing and generation task.</p>
-          </div>
-        </section>
-
-        <section className="benchmark section-pad" id="benchmark" aria-labelledby="benchmark-title">
-          <div className="section-heading-row">
-            <div>
-              <div className="section-kicker"><span>05</span> Qualitative benchmark</div>
-              <h2 id="benchmark-title">Follow the composition,<br />not just the prompt.</h2>
-            </div>
-            <p>A web-native reconstruction of representative deck examples. Inputs and outputs remain separate assets, so every case stays readable on any screen.</p>
-          </div>
-          <div className="rebuilt-benchmark" role="table" aria-label="DreamOmni3 qualitative editing examples">
-            <div className="benchmark-row benchmark-labels" role="row">
-              <span role="columnheader">Intent</span><span role="columnheader">Marked input</span><span role="columnheader">DreamOmni3</span>
-            </div>
-            <div className="benchmark-row" role="row">
-              <div className="benchmark-intent" role="cell"><span>01 / Remove</span><strong>Erase the selected car and restore the parking space.</strong></div>
-              <figure role="cell"><img src="/media/car-remove-input.png" alt="Marked car removal input" loading="lazy" /></figure>
-              <figure role="cell"><img src="/media/car-remove-result.png" alt="Car removal result" loading="lazy" /></figure>
-            </div>
-            <div className="benchmark-row" role="row">
-              <div className="benchmark-intent" role="cell"><span>02 / Replace</span><strong>Replace the selected toy with a handbag.</strong></div>
-              <figure role="cell"><img src="/media/toy-replace-input.png" alt="Marked object replacement input" loading="lazy" /></figure>
-              <figure role="cell"><img src="/media/toy-replace-result.png" alt="Object replacement result" loading="lazy" /></figure>
-            </div>
-            <div className="benchmark-row" role="row">
-              <div className="benchmark-intent" role="cell"><span>03 / Material</span><strong>Give only the selected strawberry a wooden material.</strong></div>
-              <figure role="cell"><img src="/media/material-input.png" alt="Marked material-editing input" loading="lazy" /></figure>
-              <figure role="cell"><img src="/media/material-result.png" alt="Material-editing result" loading="lazy" /></figure>
-            </div>
-            <div className="benchmark-row" role="row">
-              <div className="benchmark-intent" role="cell"><span>04 / Color</span><strong>Change the selected bag while preserving the scene.</strong></div>
-              <figure role="cell"><img src="/media/color-input.png" alt="Marked color-editing input" loading="lazy" /></figure>
-              <figure role="cell"><img src="/media/color-result.png" alt="Color-editing result" loading="lazy" /></figure>
-            </div>
-          </div>
-          <p className="asset-note">Rebuilt from individual PNG assets embedded in the DreamOmni3 presentation—not from a screenshot of the slide.</p>
         </section>
 
         <section className="citation" id="citation" aria-labelledby="citation-title">
-          <div className="citation-copy">
-            <div className="section-kicker light"><span>06</span> Citation</div>
-            <h2 id="citation-title">Dream it.<br />Then direct it.</h2>
-            <p>Paper, code, and an online demo will be released with the technical report.</p>
-          </div>
-          <div className="bibtex" aria-label="BibTeX citation preview">
-            <div className="bibtex-bar"><span>BIBTEX / PREVIEW</span><span>2026</span></div>
-            <pre>{`@article{dreamomni3_2026,
-  title   = {DreamOmni3: Unified Multimodal
-             Image Generation and Editing},
-  author  = {DreamOmni3 Research Team},
-  year    = {2026},
-  note    = {Technical report forthcoming}
+          <h2 id="citation-title">Citation</h2>
+          <pre>{`@article{xia2026dreamomni3,
+  title   = {DreamOmni3: Scribble-based Editing and Generation},
+  author  = {Xia, Bin and Peng, Bohao and Liu, Jiyang and Wu, Sitong
+             and Li, Jingyao and Huang, Junjia and Zhao, Xu and Wang,
+             Yitong and Chu, Ruihang and Yu, Bei and Jia, Jiaya},
+  year    = {2026}
 }`}</pre>
-          </div>
         </section>
 
         <footer>
-          <a className="brand footer-brand" href="#top"><span className="brand-mark">D3</span><span>DreamOmni3</span></a>
-          <p>Unified image intelligence<br />Research preview · 2026</p>
+          <p>DreamOmni3 · Scribble-based Editing and Generation</p>
           <a href="#top">Back to top ↑</a>
         </footer>
       </div>

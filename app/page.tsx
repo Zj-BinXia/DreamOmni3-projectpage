@@ -195,6 +195,7 @@ export default function Home() {
           </p>
           <div className="resource-links">
             <a href="/DreamOmni3_TPAMI.pdf">Paper</a>
+            <a href="https://huggingface.co/datasets/xiabs/DreamOmni3Bench" target="_blank" rel="noreferrer">DreamOmni3Bench</a>
             <a href="#editing">Results</a>
             <a href="#comparisons">Comparisons</a>
           </div>
